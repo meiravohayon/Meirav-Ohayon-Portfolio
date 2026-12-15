@@ -284,9 +284,9 @@ const PAINTINGS = [
   {
     title: "Coco",
     year: 2023,
-    medium: "Watercolor and acrylic on paper",
+    medium: "Pencil on paper",
     size: "25.5 x 20 cm",
-    image: "images/Coco, 2023, Watercolor and acrylic on paper, 25.5 x 20 cm.jpg",
+    image: "images/Coco, 2023, Pencil on paper, 25.5 x 20 cm.jpg",
     description: "",
   },
   {
