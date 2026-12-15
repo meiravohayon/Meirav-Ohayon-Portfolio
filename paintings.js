@@ -252,9 +252,9 @@ const PAINTINGS = [
   {
     title: "Listening",
     year: 2024,
-    medium: "Acrylic on canvas paper",
+    medium: "Acrylic on canvas",
     size: "38 x 38 cm",
-    image: "images/listening, 2024, acrylic on canva paper, 38x38 cm.jpg",
+    image: "images/Listening, 2024, Acrylic on canvas, 38 x 38 cm.jpg",
     description: "",
   },
   {
