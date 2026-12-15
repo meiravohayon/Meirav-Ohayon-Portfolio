@@ -120,6 +120,20 @@ a {
   }
 }
 
+.section-heading {
+  margin: 0;
+  padding: 0 3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+#paper-gallery {
+  padding-top: 1.5rem;
+}
+
 .painting-group {
   grid-column: 1 / -1;
   display: grid;

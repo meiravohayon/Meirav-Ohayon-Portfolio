@@ -1,6 +1,9 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const gallery = document.getElementById("gallery");
+const paintingsGrid = document.getElementById("gallery");
+const paperGrid = document.getElementById("paper-gallery");
+// Painting indices in on-screen order, used by the lightbox arrows.
+const displayOrder = [];
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxTitle = document.getElementById("lightbox-title");
@@ -8,7 +11,7 @@ const lightboxMeta = document.getElementById("lightbox-meta");
 const lightboxDescription = document.getElementById("lightbox-description");
 
 function meta(p) {
-  return [p.year, p.medium, p.size].filter(Boolean).join(" · ");
+  return [p.year, p.medium, p.size, p.series && `${p.series} series`].filter(Boolean).join(" · ");
 }
 
 function renderThumb(p) {
@@ -37,12 +40,17 @@ function closeLightbox() {
   document.body.style.overflow = "";
 }
 
+function step(delta) {
+  const position = displayOrder.indexOf(currentIndex) + delta;
+  openLightbox(displayOrder[(position + displayOrder.length) % displayOrder.length]);
+}
+
 function showPrev() {
-  openLightbox((currentIndex - 1 + PAINTINGS.length) % PAINTINGS.length);
+  step(-1);
 }
 
 function showNext() {
-  openLightbox((currentIndex + 1) % PAINTINGS.length);
+  step(1);
 }
 
 function createPaintingButton(p, index) {
@@ -82,17 +90,25 @@ for (let i = 0; i < PAINTINGS.length; ) {
 
 units.sort((a, b) => a.year - b.year);
 
-units.forEach((unit) => {
-  if (unit.indices.length > 1) {
-    const row = document.createElement("div");
-    row.className = "painting-group";
-    row.style.setProperty("--group-size", unit.indices.length);
-    unit.indices.forEach((idx) => row.appendChild(createPaintingButton(PAINTINGS[idx], idx)));
-    gallery.appendChild(row);
-  } else {
-    gallery.appendChild(createPaintingButton(PAINTINGS[unit.indices[0]], unit.indices[0]));
-  }
-});
+function renderSection(container, sectionUnits) {
+  sectionUnits.forEach((unit) => {
+    let parent = container;
+    if (unit.indices.length > 1) {
+      parent = document.createElement("div");
+      parent.className = "painting-group";
+      parent.style.setProperty("--group-size", unit.indices.length);
+      container.appendChild(parent);
+    }
+    unit.indices.forEach((idx) => {
+      parent.appendChild(createPaintingButton(PAINTINGS[idx], idx));
+      displayOrder.push(idx);
+    });
+  });
+}
+
+const isOnPaper = (unit) => /paper/i.test(PAINTINGS[unit.indices[0]].medium);
+renderSection(paintingsGrid, units.filter((u) => !isOnPaper(u)));
+renderSection(paperGrid, units.filter(isOnPaper));
 
 document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
 document.querySelector(".lightbox-prev").addEventListener("click", showPrev);
