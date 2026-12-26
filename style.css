@@ -5,6 +5,7 @@
   --border: #e5e3de;
   --accent: #8a7a6d;
   --gap: 1px;
+  --menu-width: 200px;
   color-scheme: light;
 }
 
@@ -30,7 +31,7 @@ a {
 }
 
 .site-header {
-  flex: 0 0 auto;
+  flex: 0 0 var(--menu-width);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -85,6 +86,7 @@ a {
   }
 
   .site-header {
+    flex-basis: auto;
     position: static;
     flex-direction: row;
     align-items: center;
@@ -118,13 +120,14 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 60px;
-  justify-items: start;
-  padding: 76px 3rem 4rem 50px;
+  justify-items: center;
+  padding: 76px 3rem 4rem;
 }
 
 .section-heading {
   margin: 0;
-  padding: 0 50px;
+  padding: 0 3rem;
+  text-align: center;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -199,6 +202,14 @@ a {
 }
 
 /* Narrower windows: keep the details on the right and give the image more room. */
+/* Wide screens: match the menu's width on the right, so works sit at the centre of the page. */
+@media (min-width: 901px) {
+  .gallery,
+  .section-heading {
+    padding-right: calc(3rem + var(--menu-width));
+  }
+}
+
 @media (max-width: 900px) {
   .painting {
     grid-template-columns: minmax(0, max-content) 160px;
