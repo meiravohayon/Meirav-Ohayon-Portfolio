@@ -111,6 +111,7 @@ const PAINTINGS = [
     year: 2025,
     medium: "Mixed media on canvas",
     size: "50 x 73 cm",
+    placeAfter: "Tiktok Milchama",
     image: "images/Untitled, 2025, mixed media on canvas 50x73.PNG",
     description: "",
   },

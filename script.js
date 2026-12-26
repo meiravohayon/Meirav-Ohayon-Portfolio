@@ -92,6 +92,16 @@ for (let i = 0; i < PAINTINGS.length; ) {
 const isLong = (unit) => /\b240\b/.test(PAINTINGS[unit.indices[0]].size);
 units.sort((a, b) => isLong(b) - isLong(a) || a.year - b.year);
 
+// A work with placeAfter is shown right after the work with that title.
+units
+  .filter((u) => PAINTINGS[u.indices[0]].placeAfter)
+  .forEach((unit) => {
+    units.splice(units.indexOf(unit), 1);
+    const title = PAINTINGS[unit.indices[0]].placeAfter;
+    const target = units.findIndex((u) => u.indices.some((i) => PAINTINGS[i].title === title));
+    units.splice(target < 0 ? units.length : target + 1, 0, unit);
+  });
+
 function renderSection(container, sectionUnits) {
   sectionUnits.forEach((unit) => {
     let parent = container;
