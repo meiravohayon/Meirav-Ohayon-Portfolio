@@ -108,16 +108,9 @@ a {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 60px;
-  column-gap: 60px;
   padding: 76px 3rem 4rem;
-}
-
-@media (max-width: 640px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
 }
 
 .section-heading {
@@ -140,23 +133,17 @@ a {
 }
 
 .painting-group {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(var(--group-size, 3), 1fr);
-  gap: 60px;
+  display: contents;
 }
 
-@media (max-width: 640px) {
-  .painting-group {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Image on the left, its details to the right. */
 .painting {
   background: var(--paper);
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 32px;
+  align-items: start;
   border: none;
   padding: 0;
   text-align: left;
@@ -165,7 +152,7 @@ a {
 }
 
 .painting-image {
-  align-self: center;
+  justify-self: end;
   width: fit-content;
   max-width: 100%;
   overflow: hidden;
@@ -198,7 +185,41 @@ a {
 }
 
 .painting-caption {
-  padding: 1rem 0.25rem 2rem;
+  display: block;
+}
+
+/* Narrower windows: keep the details on the right and give the image more room. */
+@media (max-width: 900px) {
+  .layout main > .gallery,
+  .layout main > #works-on-paper {
+    width: 100%;
+  }
+
+  .gallery {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .section-heading {
+    padding: 0 1.5rem;
+  }
+
+  .painting {
+    grid-template-columns: minmax(0, 1fr) 160px;
+    column-gap: 24px;
+  }
+}
+
+/* Phones: not enough width for two columns. */
+@media (max-width: 600px) {
+  .painting {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .painting-image {
+    justify-self: center;
+  }
 }
 
 .painting-caption h3 {

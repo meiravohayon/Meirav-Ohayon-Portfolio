@@ -68,7 +68,8 @@ function createPaintingButton(p, index) {
 }
 
 // Build render units (single paintings or grouped rows), then sort them
-// chronologically by year (oldest first; undated pieces go last).
+// with the long (240 cm) works first, and by year within that (oldest first;
+// undated pieces go last).
 const units = [];
 for (let i = 0; i < PAINTINGS.length; ) {
   const p = PAINTINGS[i];
@@ -88,7 +89,8 @@ for (let i = 0; i < PAINTINGS.length; ) {
   }
 }
 
-units.sort((a, b) => a.year - b.year);
+const isLong = (unit) => /\b240\b/.test(PAINTINGS[unit.indices[0]].size);
+units.sort((a, b) => isLong(b) - isLong(a) || a.year - b.year);
 
 function renderSection(container, sectionUnits) {
   sectionUnits.forEach((unit) => {
